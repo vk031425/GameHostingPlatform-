@@ -1,0 +1,348 @@
+[{
+  "_id": {
+    "$oid": "69ad0ad9a049aabcc2a39926"
+  },
+  "game": {
+    "$oid": "69ad0975a049aabcc2a39838"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Very good game",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-08T05:36:25.284Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-08T05:36:27.768Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69a0498fd9950822a3eee061"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Hi its nice to hear. This is the 2nd level comment",
+  "parent": {
+    "$oid": "69a04978d9950822a3eee05e"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:24:31.984Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T13:24:31.984Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69a049bcd9950822a3eee06b"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "here forth level comment.",
+  "parent": {
+    "$oid": "69a049a7d9950822a3eee066"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:25:16.677Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T13:25:16.677Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69a049dad9950822a3eee070"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "@vk_khanna25 here 4th level comment",
+  "parent": {
+    "$oid": "69a049a7d9950822a3eee066"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:25:46.487Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T13:25:46.487Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69a90dbeb559285000738782"
+  },
+  "game": {
+    "$oid": "69a90bc4b559285000738717"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Very Good Game",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-05T04:59:42.665Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-05T04:59:45.264Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69a04978d9950822a3eee05e"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Hello this is the root level comment",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:24:08.637Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T17:19:41.217Z"
+  },
+  "__v": 11
+},
+{
+  "_id": {
+    "$oid": "69ae4d08c4c251549b4212b4"
+  },
+  "game": {
+    "$oid": "69ae49bfc4c251549b421271"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "This game is really amazing.",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-09T04:31:04.663Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-09T08:35:38.363Z"
+  },
+  "__v": 10
+},
+{
+  "_id": {
+    "$oid": "69a049a7d9950822a3eee066"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "oh is it so? then its the third level comment",
+  "parent": {
+    "$oid": "69a0498fd9950822a3eee061"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:24:55.423Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T13:24:55.423Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69acf431a049aabcc2a396d6"
+  },
+  "game": {
+    "$oid": "69acf1d4a049aabcc2a3958e"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Cool game",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-08T03:59:45.168Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-08T03:59:47.786Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69a04bbed9950822a3eee07a"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "OH yes then this is the 2nd 2nd level comment",
+  "parent": {
+    "$oid": "69a04978d9950822a3eee05e"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:33:50.407Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T13:33:50.407Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69a90da3b55928500073876f"
+  },
+  "game": {
+    "$oid": "69a90bc4b559285000738717"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "This comment has been deleted.",
+  "parent": null,
+  "likes": [
+    {
+      "$oid": "6997545f644f0b6bbf391f26"
+    }
+  ],
+  "isEdited": false,
+  "isDeleted": true,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-05T04:59:15.053Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-05T04:59:30.518Z"
+  },
+  "__v": 3
+},
+{
+  "_id": {
+    "$oid": "69bbbd8ab445368809c4aa25"
+  },
+  "game": {
+    "$oid": "69ae3f37c4c251549b4211f6"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "Good",
+  "parent": null,
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": false,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-03-19T09:10:34.657Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-19T09:10:34.657Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69a04a1bd9950822a3eee075"
+  },
+  "game": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "user": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "content": "This comment has been deleted.",
+  "parent": {
+    "$oid": "69a049a7d9950822a3eee066"
+  },
+  "likes": [],
+  "isEdited": false,
+  "isDeleted": true,
+  "reports": [],
+  "createdAt": {
+    "$date": "2026-02-26T13:26:51.991Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-26T14:09:10.626Z"
+  },
+  "__v": 0
+}]

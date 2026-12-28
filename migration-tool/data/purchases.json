@@ -1,0 +1,29 @@
+[{
+  "_id": {
+    "$oid": "699c9cbd34eda5d8676e4b28"
+  },
+  "userId": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "gameId": {
+    "$oid": "699b0e3fbe85bdb57fb7d3f4"
+  },
+  "developerId": {
+    "$oid": "6997545f644f0b6bbf391f26"
+  },
+  "orderId": "order_SJgdDz7NMUbOSm",
+  "amount": 69,
+  "currency": "INR",
+  "platformFee": 13.8,
+  "developerEarning": 55.2,
+  "paymentProvider": "razorpay",
+  "status": "success",
+  "createdAt": {
+    "$date": "2026-02-23T18:30:21.373Z"
+  },
+  "updatedAt": {
+    "$date": "2026-02-23T18:34:10.787Z"
+  },
+  "__v": 0,
+  "paymentId": "pay_SJggiYmOzKwNsj"
+}]
