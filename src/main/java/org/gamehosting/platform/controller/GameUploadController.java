@@ -119,13 +119,13 @@ public class GameUploadController {
     @PostMapping("/get-web-upload-url")
     public ResponseEntity<GameUploadUrlResponse> getWebUploadUrl(
             @Valid @RequestBody GetWebUploadUrlRequest request,
-            @AuthenticationPrincipal UserDetails userDetails
+            @AuthenticationPrincipal String userId
     ) {
-        UUID userId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(userId);
 
         GameUploadUrlResponse response =
                 gameBuildStorageService.generateWebUploadUrl(
-                        userId,
+                        developerId,
                         request
                 );
 
@@ -135,11 +135,11 @@ public class GameUploadController {
     @PostMapping("/confirm-web-upload")
     public ResponseEntity<Map<String, String>> confirmWebUpload(
             @Valid @RequestBody ConfirmWebUploadRequest request,
-            @AuthenticationPrincipal UserDetails userDetails
+            @AuthenticationPrincipal String userId
     ) {
-        UUID userId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(userId);
 
-        gameBuildStorageService.confirmWebUpload(userId, request);
+        gameBuildStorageService.confirmWebUpload(developerId, request);
 
         return ResponseEntity.ok(
                 Map.of("message", "Web upload confirmed successfully")
@@ -149,11 +149,11 @@ public class GameUploadController {
     @DeleteMapping("/delete/{gameId}")
     public ResponseEntity<Map<String, String>> deleteGame(
             @PathVariable UUID gameId,
-            @AuthenticationPrincipal UserDetails userDetails
+            @AuthenticationPrincipal String userId
     ) {
-        UUID userId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(userId);
 
-        gameBuildStorageService.deleteGame(userId, gameId);
+        gameBuildStorageService.deleteGame(developerId, gameId);
 
         return ResponseEntity.ok(
                 Map.of("message", "Game deleted successfully")

@@ -1,23 +1,23 @@
+
 package org.gamehosting.platform.repository;
 
 import org.gamehosting.platform.entity.Game;
 import org.gamehosting.platform.repository.projection.DeveloperGameStats;
+
 import org.springframework.data.domain.Page;
-import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
-import org.springframework.data.domain.Pageable;
 
+import jakarta.persistence.LockModeType;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 
 public interface GameRepository extends JpaRepository<Game, UUID> {
 
@@ -34,17 +34,12 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     List<Game> findByIsFeaturedTrue();
 
 
-    // New methods for Game routes
+    // Game routes
 
-    @EntityGraph(attributePaths = {
-            "developer",
-            "categories",
-            "screenshots",
-            "supportedOS",
-            "userRatings",
-            "userRatings.user"
-    })
+    // EntityGraph removed to prevent MultipleBagFetchException.
+    // Lazy collections will be fetched separately inside the service transaction.
     Optional<Game> findBySlugAndStatus(String slug, String status);
+
 
     @Modifying
     @Query("""
@@ -54,6 +49,7 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     """)
     int incrementViews(@Param("gameId") UUID gameId);
 
+
     @Modifying
     @Query("""
         UPDATE Game g
@@ -62,6 +58,7 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     """)
     int incrementPlays(@Param("gameId") UUID gameId);
 
+
     @Modifying
     @Query("""
         UPDATE Game g
@@ -69,6 +66,7 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
         WHERE g.id = :gameId
     """)
     int incrementDownloads(@Param("gameId") UUID gameId);
+
 
     @Modifying
     @Query("""
@@ -81,13 +79,15 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
             @Param("amount") long amount
     );
 
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
-    SELECT g
-    FROM Game g
-    WHERE g.id = :gameId
-""")
+        SELECT g
+        FROM Game g
+        WHERE g.id = :gameId
+    """)
     Optional<Game> findByIdForRating(@Param("gameId") UUID gameId);
+
 
     @Query("""
     SELECT DISTINCT g
@@ -96,7 +96,7 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     WHERE g.status = 'approved'
       AND (:category IS NULL OR c.category = :category)
       AND (
-          :search IS NULL
+          :search = ''
           OR LOWER(g.title) LIKE LOWER(CONCAT('%', :search, '%'))
       )
 """)
@@ -106,41 +106,54 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
             Pageable pageable
     );
 
+
     @Query("""
-    SELECT
-        COUNT(g) AS totalGames,
-        COALESCE(SUM(g.views), 0) AS totalViews,
-        COALESCE(SUM(g.plays), 0) AS totalPlays,
-        COALESCE(SUM(g.downloads), 0) AS totalDownloads,
-        COALESCE(SUM(g.revenue), 0) AS totalRevenue
-    FROM Game g
-    WHERE g.developer.id = :developerId
-""")
+        SELECT
+            COUNT(g) AS totalGames,
+            COALESCE(SUM(g.views), 0) AS totalViews,
+            COALESCE(SUM(g.plays), 0) AS totalPlays,
+            COALESCE(SUM(g.downloads), 0) AS totalDownloads,
+            COALESCE(SUM(g.revenue), 0) AS totalRevenue
+        FROM Game g
+        WHERE g.developer.id = :developerId
+    """)
     DeveloperGameStats getDeveloperStats(
             @Param("developerId") UUID developerId
     );
+
 
     List<Game> findByDeveloperIdOrderByCreatedAtDesc(
             UUID developerId,
             Pageable pageable
     );
 
+
     List<Game> findTop4ByStatusAndIsFeaturedTrueOrderByCreatedAtDesc(
             String status
     );
+
 
     List<Game> findTop4ByStatusOrderByViewsDesc(
             String status
     );
 
+
     @Modifying
     @Query("""
-    UPDATE Game g
-    SET g.revenue = g.revenue + :amount
-    WHERE g.id = :gameId
-""")
+        UPDATE Game g
+        SET g.revenue = g.revenue + :amount
+        WHERE g.id = :gameId
+    """)
     int incrementRevenue(
             @Param("gameId") UUID gameId,
             @Param("amount") BigDecimal amount
     );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+    SELECT g
+    FROM Game g
+    WHERE g.id = :gameId
+""")
+    Optional<Game> findByIdForUpdate(@Param("gameId") UUID gameId);
 }

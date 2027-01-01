@@ -562,6 +562,7 @@ public class GameBuildStorageService {
         gameRepository.save(game);
     }
 
+    @Transactional
     public void deleteGame(UUID userId, UUID gameId) {
 
         Game game = gameRepository.findById(gameId)

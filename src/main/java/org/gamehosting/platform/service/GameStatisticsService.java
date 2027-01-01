@@ -39,45 +39,42 @@ public class GameStatisticsService {
     @Transactional
     public void countPlay(UUID gameId, UUID userId) {
 
-        // Increment game's play count
-        int gameUpdated = gameRepository.incrementPlays(gameId);
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Game not found"
+                ));
 
-        if (gameUpdated == 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Game not found"
-            );
-        }
+        game.setPlays(game.getPlays() + 1);
 
-        // Increment user's gamesPlayed count
-        int userUpdated = userRepository.incrementGamesPlayed(userId);
+        // Update user-specific statistics only for logged-in users.
+        if (userId != null) {
 
-        if (userUpdated == 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "User not found"
-            );
-        }
+            userRepository.incrementGamesPlayed(userId);
 
-        // Add to recently played only if not already present
-        boolean alreadyExists =
+            boolean alreadyExists =
+                    userGameCollectionRepository
+                            .existsByUser_IdAndGame_IdAndCollectionType(
+                                    userId,
+                                    gameId,
+                                    UserGameCollection.CollectionType.RECENTLY_PLAYED
+                            );
+
+            if (alreadyExists) {
                 userGameCollectionRepository
-                        .existsByUser_IdAndGame_IdAndCollectionType(
+                        .deleteByUser_IdAndGame_IdAndCollectionType(
                                 userId,
                                 gameId,
-                                CollectionType.RECENTLY_PLAYED
+                                UserGameCollection.CollectionType.RECENTLY_PLAYED
                         );
-
-        if (!alreadyExists) {
-
-            User user = userRepository.getReferenceById(userId);
-            Game game = gameRepository.getReferenceById(gameId);
+            }
 
             UserGameCollection collection = new UserGameCollection();
-
-            collection.setUser(user);
+            collection.setUser(userRepository.getReferenceById(userId));
             collection.setGame(game);
-            collection.setCollectionType(CollectionType.RECENTLY_PLAYED);
+            collection.setCollectionType(
+                    UserGameCollection.CollectionType.RECENTLY_PLAYED
+            );
             collection.setDisplayOrder(0);
 
             userGameCollectionRepository.save(collection);

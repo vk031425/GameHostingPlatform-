@@ -5,12 +5,10 @@ import org.gamehosting.platform.service.GameService;
 import org.gamehosting.platform.service.GameBuildStorageService;
 
 import jakarta.validation.Valid;
-
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -27,9 +25,9 @@ public class DeveloperController {
     // GET Developer Overview
     @GetMapping("/overview")
     public ResponseEntity<DeveloperOverviewResponse> getOverview(
-            @AuthenticationPrincipal UserDetails userDetails
+            Authentication authentication
     ) {
-        UUID developerId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(authentication.getName());
 
         return ResponseEntity.ok(
                 gameService.getDeveloperOverview(developerId)
@@ -39,9 +37,9 @@ public class DeveloperController {
     // GET Developer's Games
     @GetMapping("/mygames")
     public ResponseEntity<?> getMyGames(
-            @AuthenticationPrincipal UserDetails userDetails
+            Authentication authentication
     ) {
-        UUID developerId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(authentication.getName());
 
         return ResponseEntity.ok(
                 gameService.getDeveloperGames(developerId)
@@ -52,9 +50,10 @@ public class DeveloperController {
     @DeleteMapping("/game/{id}")
     public ResponseEntity<Map<String, String>> deleteGame(
             @PathVariable UUID id,
-            @AuthenticationPrincipal UserDetails userDetails
+            Authentication authentication
     ) {
-        UUID developerId = UUID.fromString(userDetails.getUsername());
+        System.out.println("Delete request reached");
+        UUID developerId = UUID.fromString(authentication.getName());
 
         gameBuildStorageService.deleteGame(developerId, id);
 
@@ -67,9 +66,9 @@ public class DeveloperController {
     @GetMapping("/game/{id}")
     public ResponseEntity<DeveloperGameDetailResponse> getGame(
             @PathVariable UUID id,
-            @AuthenticationPrincipal UserDetails userDetails
+            Authentication authentication
     ) {
-        UUID developerId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(authentication.getName());
 
         return ResponseEntity.ok(
                 gameService.getDeveloperGame(developerId, id)
@@ -81,9 +80,9 @@ public class DeveloperController {
     public ResponseEntity<Map<String, String>> updateGame(
             @PathVariable UUID id,
             @Valid @RequestBody UpdateDeveloperGameRequest request,
-            @AuthenticationPrincipal UserDetails userDetails
+            Authentication authentication
     ) {
-        UUID developerId = UUID.fromString(userDetails.getUsername());
+        UUID developerId = UUID.fromString(authentication.getName());
 
         gameService.updateDeveloperGame(developerId, id, request);
 

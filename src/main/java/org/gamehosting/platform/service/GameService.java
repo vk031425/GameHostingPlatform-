@@ -157,7 +157,16 @@ public class GameService {
     @Transactional
     public List<UUID> toggleFavorite(UUID userId, UUID gameId) {
 
-        validateGameExists(gameId);
+        // Lock the game row.
+        // Concurrent favorite requests for this game must wait
+        // until the current transaction completes.
+        Game game = gameRepository.findByIdForUpdate(gameId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Game not found"
+                        )
+                );
 
         boolean exists = userGameCollectionRepository
                 .existsByUser_IdAndGame_IdAndCollectionType(
@@ -168,6 +177,7 @@ public class GameService {
 
         if (exists) {
 
+            // Remove favorite.
             userGameCollectionRepository
                     .deleteByUser_IdAndGame_IdAndCollectionType(
                             userId,
@@ -175,25 +185,37 @@ public class GameService {
                             CollectionType.FAVORITE
                     );
 
-            gameRepository.updateFavoritesCount(gameId, -1);
-
         } else {
 
+            // Add favorite.
             UserGameCollection collection = new UserGameCollection();
 
             collection.setUser(userRepository.getReferenceById(userId));
-            collection.setGame(gameRepository.getReferenceById(gameId));
+            collection.setGame(game);
             collection.setCollectionType(CollectionType.FAVORITE);
             collection.setDisplayOrder(0);
 
             userGameCollectionRepository.save(collection);
-
-            gameRepository.updateFavoritesCount(gameId, 1);
         }
 
-        return getCollectionGameIds(userId, CollectionType.FAVORITE);
-    }
+        // Make sure the insert/delete is executed before counting.
+        userGameCollectionRepository.flush();
 
+        // Recalculate the actual favorite count.
+        long actualFavoritesCount =
+                userGameCollectionRepository.countByGame_IdAndCollectionType(
+                        gameId,
+                        CollectionType.FAVORITE
+                );
+
+        // Update the game counter using the actual database count.
+        game.setFavoritesCount(actualFavoritesCount);
+
+        return getCollectionGameIds(
+                userId,
+                CollectionType.FAVORITE
+        );
+    }
 
     @Transactional
     public List<UUID> toggleWishlist(UUID userId, UUID gameId) {
@@ -247,12 +269,11 @@ public class GameService {
             UUID userId,
             CollectionType collectionType
     ) {
-
         return userGameCollectionRepository
-                .findByUser_IdAndCollectionType(userId, collectionType)
-                .stream()
-                .map(collection -> collection.getGame().getId())
-                .toList();
+                .findGameIdsByUserIdAndCollectionType(
+                        userId,
+                        collectionType
+                );
     }
 
     @Transactional
@@ -263,7 +284,7 @@ public class GameService {
     ) {
 
         // Lock the game row to prevent concurrent first-time ratings.
-        Game game = gameRepository.findByIdForRating(gameId)
+        Game game = gameRepository.findByIdForUpdate(gameId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
@@ -347,8 +368,8 @@ public class GameService {
         }
 
         // Normalize search
-        if (search != null && search.isBlank()) {
-            search = null;
+        if (search == null || search.isBlank()) {
+            search = "";
         }
 
         // Determine sorting

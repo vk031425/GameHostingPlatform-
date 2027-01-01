@@ -79,7 +79,7 @@ public class UserGameCollectionService {
                 .orElseThrow(AuthService.UserNotFoundException::new);
 
         long purchasedCount =
-                collectionRepository.countByUser_IdAndCollectionType(
+                collectionRepository.countValidGamesByUserAndType(
                         userId,
                         CollectionType.PURCHASED
                 );

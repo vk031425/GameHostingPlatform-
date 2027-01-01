@@ -7,6 +7,8 @@ import org.gamehosting.platform.dto.game.RateGameRequest;
 import org.gamehosting.platform.service.GameService;
 import org.gamehosting.platform.service.GameStatisticsService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,12 +28,19 @@ public class GameController {
     @GetMapping("/{slug}")
     public ResponseEntity<?> getGame(
             @PathVariable String slug,
-            @AuthenticationPrincipal String userId
+            Authentication authentication
     ) {
 
-        UUID currentUserId = userId == null
-                ? null
-                : UUID.fromString(userId);
+        UUID currentUserId = null;
+
+        // Check whether this is a real authenticated user
+        if (authentication != null
+                && authentication.isAuthenticated()
+                && !(authentication instanceof AnonymousAuthenticationToken)) {
+
+            String userId = authentication.getName();
+            currentUserId = UUID.fromString(userId);
+        }
 
         return ResponseEntity.ok(
                 gameService.getGameBySlug(slug, currentUserId)
@@ -51,19 +60,22 @@ public class GameController {
 
     // POST /games/:id/play
     @PostMapping("/{id}/play")
-    public ResponseEntity<?> countPlay(
+    public ResponseEntity<Void> countPlay(
             @PathVariable UUID id,
-            @AuthenticationPrincipal String userId
+            Authentication authentication
     ) {
+        UUID userId = null;
 
-        gameStatisticsService.countPlay(
-                id,
-                UUID.fromString(userId)
-        );
+        if (authentication != null
+                && authentication.isAuthenticated()
+                && !(authentication instanceof AnonymousAuthenticationToken)) {
 
-        return ResponseEntity.ok(
-                Map.of("message", "Play counted")
-        );
+            userId = UUID.fromString(authentication.getName());
+        }
+
+        gameStatisticsService.countPlay(id, userId);
+
+        return ResponseEntity.ok().build();
     }
 
 
@@ -151,6 +163,8 @@ public class GameController {
             @RequestParam(defaultValue = "12")
             int limit
     ) {
+
+        System.out.println("========== GET GAMES CONTROLLER REACHED ==========");
 
         return ResponseEntity.ok(
                 gameService.getGames(

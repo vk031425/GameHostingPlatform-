@@ -48,12 +48,36 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
+
+                        .requestMatchers("/home").permitAll()
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/user/signup",
                                 "/user/signin",
                                 "/user/logout"
                         ).permitAll()
+
+                        // Public game routes
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/games",
+                                "/games/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/games/*/view",
+                                "/games/*/download",
+                                "/games/*/play"
+                        ).permitAll()
+
+                        // Anyone can read comments
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/comments/**"
+                        ).permitAll()
+
 
                         .anyRequest().authenticated()
                 )
